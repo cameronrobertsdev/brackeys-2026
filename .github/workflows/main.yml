@@ -1,9 +1,9 @@
-name: mini-jame-271_whimsy
+name: Build and Deploy
 run-name: ${{github.actor}} is running the main workflow.
 on:
   push:
     tags:
-      - "v*.*.*"
+      - 'v*.*.*'
 
 permissions:
   contents: write
@@ -40,8 +40,8 @@ jobs:
         uses: Ayowel/butler-to-itch@v2
         with:
           butler_key: ${{ secrets.BUTLER_KEY }}
-          itch_user: mrpewpew
-          itch_game: whimsys-garden
+          itch_user: dude-the-hero
+          itch_game: the-untrustables
           version: ${{ github.ref_name }}
           files: web build/src/game.zip
 
