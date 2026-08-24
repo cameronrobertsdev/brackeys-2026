@@ -2,23 +2,7 @@
 #include "raylib.h"
 
 int main(){
-    std::cout << "Hello World!" << "\n";
+  CGame::Game game = CGame::Game.game();
+  game.start();
 
-    const int screenWidth = 500;
-    const int screenHeight = 500;
-
-    InitWindow(screenWidth, screenHeight, "Game");
-
-    SetTargetFPS(60);
-
-    while(!WindowShouldClose()){
-          BeginDrawing();
-            ClearBackground(WHITE);
-            DrawText("Hello Dog!", screenHeight / 2, screenWidth / 2, 20, BLACK);
-
-          EndDrawing();
-
-    }
-
-    CloseWindow();
 }
