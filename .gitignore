@@ -9,3 +9,6 @@ include/*/
 .CMakeUserPresets.json
 cmaketoolchains/
 emsdk/
+*~
+*.swp
+*.swo

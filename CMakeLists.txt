@@ -1,9 +1,8 @@
 cmake_minimum_required(VERSION 4.4.2)
 
-project(whimsygame
-    DESCRIPTION "A game made for Mini-Jam 271."
+project(untrustables
+    DESCRIPTION "A game made for the 2026 Brackeys Game Jam"
     LANGUAGES CXX C
-    VERSION 0.01
 )
 
 if(EMSCRIPTEN)

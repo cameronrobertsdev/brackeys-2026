@@ -1,5 +1,5 @@
-# Whimsical Game
-### A game made for Mini-Jam 271 by Cameron Roberts
+# The Untrustables (working title) 
+### A Game Made by Cameron Roberts
 
 This game is written in C++ and uses the Raylib Library.
 
