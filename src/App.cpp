@@ -14,7 +14,7 @@ int main(){
     while(!WindowShouldClose()){
           BeginDrawing();
             ClearBackground(WHITE);
-            DrawText("HELLOW WORLD!", screenHeight / 2, screenWidth / 2, 20, BLACK);
+            DrawText("Hello Dog!", screenHeight / 2, screenWidth / 2, 20, BLACK);
 
           EndDrawing();
 
