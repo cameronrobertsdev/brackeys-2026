@@ -7,7 +7,12 @@ namespace  CGame{
 
   const std::string gameTitle = "The Untrustables"; 
 
-  public void RenderInitialize(int &width, int &height);
+  const int screenWidth = 640;
+  const int screenHeight = 360; 
+  
+  const int gridSize = 20;
+
+  public void RenderInitialize();
 
   public void Render(CGame::Level &level);
 

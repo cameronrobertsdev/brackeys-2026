@@ -9,6 +9,10 @@ target_sources(index
         core/Level.cpp
         core/Render.hpp
         core/Render.cpp
+        core/Collision.cpp
+        core/Collision.hpp
+        core/Input.hpp
+        core/Input.cpp
         objects/Object.cpp
         objects/Object.hpp
 )

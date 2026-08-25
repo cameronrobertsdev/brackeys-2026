@@ -1,6 +1,7 @@
 .vscode/
 .vs/
 build/
+working/
 include/*/
 .cache/
 *.o

@@ -3,6 +3,7 @@
 #include "Render.hpp"
 #include "Level.hpp"
 #include "Input.hpp"
+#include "Collision.hpp"
 
 namespace CGame{
 

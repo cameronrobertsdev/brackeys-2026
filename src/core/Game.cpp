@@ -20,6 +20,8 @@ namespace CGame{
     //main loop runs here
     while(!WindowShouldClose){
       CGame::GetInput(currentLevel);
+      CGame::CheckPlayerTouch(currentLevel);
+      CGame::CheckPlayerOverlap(currentLevel);
       CRender::Render(currentLevel);
     }
 }
