@@ -1,0 +1,3 @@
+type,position,sprite,name,isCarriable,id
+Player,"0,0",resource/pl_head.png,player,false,1
+Item,"2,2",resource/pl_sign.png,sign,true,2
