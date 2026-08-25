@@ -7,20 +7,19 @@ namespace CGame{
     //not sure what to put here yet
   }
   
-  Game.~Game(){
-    //Destructor
-    //Needed?
-  }
-  
   Game.Start(){
     //Game Begins
+    CRender::RenderInitialize();
+  }
+
+  Game.LoadLevel(CGame::Level &level){
+    currentLevel = level;
   }
 
   Game.GameLoop(){
     //main loop runs here
     while(!WindowShouldClose){
-      BeginDrawing();
-
-      EndDrawing();
+      CGame::GetInput(currentLevel);
+      CRender::Render(currentLevel);
     }
 }

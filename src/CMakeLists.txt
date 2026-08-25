@@ -2,5 +2,13 @@ add_executable(index)
 
 target_sources(index
     PUBLIC
-        App.cpp  
+        App.cpp
+        core/Game.hpp
+        core/Game.cpp
+        core/Level.hpp
+        core/Level.cpp
+        core/Render.hpp
+        core/Render.cpp
+        objects/Object.cpp
+        objects/Object.hpp
 )

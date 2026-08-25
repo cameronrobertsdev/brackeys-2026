@@ -7,16 +7,17 @@ namespace CGame{
   static const int OFF_SCREEN = -10000000;
 
   class GameObject{
-    Vector2 position;
-    Vector2 oldPosition;
-    Texture2D sprite;
     public:
+      Vector2 position;
+      Vector2 oldPosition;
+      Texture2D sprite;
       bool isCarriable;
       bool isBlocking;
       std::string name;
       int objectId;
       GameObject();
-      GameObject(Texture2D objectSpri, std::string objectName);
+      GameObject(Texture2D objectSprite, std::string objectName);
+      GameObject(Vector2 pos, Texture2D objectSprite, std::string objectName, bool carriable, int id);
       std::vector<std::string> requiredItemNames;
       std::vector<GameObject> inventory;
       void Move(Vector2 direction);

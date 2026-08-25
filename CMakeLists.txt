@@ -16,4 +16,9 @@ add_subdirectory(src)
 
 target_link_options(index PRIVATE --shell-file ${CMAKE_SOURCE_DIR}/src/html/shell.html)
 
-target_link_libraries(index raylib)
+target_include_directories(index PRIVATE include/csv)
+
+target_link_libraries(index
+  raylib
+  csv
+)

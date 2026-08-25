@@ -21,6 +21,15 @@ namespace CGame{
     objectId = -1000000;
   }
 
+  GameObject.GameObject(Vector2 pos, Texture2D objectSprite, std::string objectName, bool carriable, int id){
+    position = pos;
+    sprite = objectSprite;
+    name = objectName;
+    isCarriable = carriable;
+    objectId = id;
+  }
+
+
   GameObject.Move(Vector2 direction){
     oldPosition = position;
     position = oldPosition + direction;

@@ -1,7 +1,9 @@
 set(RAYLIB_VERSION 6.0)
-find_package(raylib ${RAYLIB_VERSION} QUIET) # QUIET or REQUIRED
+find_package(raylib ${RAYLIB_VERSION} REQUIRED) # QUIET or REQUIRED
+
+include(FetchContent)  
+
 if (NOT raylib_FOUND) # If there's none, fetch and build raylib
-  include(FetchContent)
   FetchContent_Declare(
     raylib
     DOWNLOAD_EXTRACT_TIMESTAMP OFF
@@ -13,3 +15,12 @@ if (NOT raylib_FOUND) # If there's none, fetch and build raylib
     FetchContent_MakeAvailable(raylib)
   endif()
 endif()
+
+FetchContent_Declare(
+  csv
+  GIT_REPOSITORY https://github.com/vincentlaucsb/csv-parser.git
+  GIT_SHALLOW TRUE
+  GIT_TAG 5.3.0
+)
+
+FetchContent_MakeAvailable(csv)
