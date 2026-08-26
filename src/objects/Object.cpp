@@ -5,15 +5,15 @@ namespace CGame{
 
 //------Base Functions---------------------------------------------------------
 
-  GameObject.GameObject(){
+  GameObject(){
     position = Vector2(OFF_SCREEN,OFF_SCREEN);
     oldPosition = position;
-    sprite = GetDefaultSprite();
+    //sprite = GetDefaultSprite();
     name  = "unamed_gameobject";
     objectId = -1000000;
   }
 
-  GameObject.GameObject(Texture2D objectSprite, std::string objectName){
+  GameObject(Texture2D objectSprite, std::string objectName){
     position = Vector2(OFF_SCREEN,OFF_SCREEN);
     oldPosition = position;
     sprite = objectName; 
@@ -21,8 +21,8 @@ namespace CGame{
     objectId = -1000000;
   }
 
-  GameObject.GameObject(Vector2 pos, Texture2D objectSprite, std::string objectName, bool carriable, int id){
-    position = pos;
+  GameObject(Vector2 objectPosition, Texture2D objectSprite, std::string objectName, bool carriable, int id){
+    position = objectPosition;
     sprite = objectSprite;
     name = objectName;
     isCarriable = carriable;
@@ -30,12 +30,12 @@ namespace CGame{
   }
 
 
-  GameObject.Move(Vector2 direction){
+  void GameObject.Move(Vector2 direction){
     oldPosition = position;
     position = oldPosition + direction;
   }
 
-  GameObject.IsOverlapping(GameObject &other){
+  bool GameObject.IsOverlapping(GameObject &other){
    if(position == other.position){
       other.OnOverlap(this);
       return true;
@@ -43,7 +43,7 @@ namespace CGame{
     return false; 
   }
   
-  GameObject.IsTouching(GameObject &other){
+  bool GameObject.IsTouching(GameObject &other){
     if(other.position.x > position.x - 2 && other.position.x < position.x + 2){
       if(other.position.y > position.y -2 && other.position.y < position.y + 2){
         if(!IsOverlapping(other){
@@ -56,17 +56,17 @@ namespace CGame{
     return false;
   }
   
-  GameObject.OnOverlap(GameObject &other){
+  void GameObject.OnOverlap(GameObject &other){
     //Do things here?
     std::cout << other.name << " is now overlapping " << this.name << "\n";
   }
 
-  GameObject.OnTouch(GameObject &other){
+  void GameObject.OnTouch(GameObject &other){
     //Do something relevant
     std::cout << other.name << " touched " << this.name << "\n";
   }
 
-  GameObject.HasNamedItemInInventory(std::string &itemName){
+  bool GameObject.HasNamedItemInInventory(std::string &itemName){
     for(auto i : this.inventory){
       if(i.name == itemName) return true;
     }
@@ -76,7 +76,7 @@ namespace CGame{
 
 //------Overide Functions-------------------------------------------------------
   
-  Item.OnOverlap(GameObject &other){
+  void Item.OnOverlap(GameObject &other){
     if(other.name == "player" && isCarriable){
       position = Vector2(OFF_SCREEN,OFF_SCREEN);
       other.inventory.push_back(this);
@@ -84,11 +84,11 @@ namespace CGame{
     }
   }
 
-  SolidWall.OnOverlap(GameObject &other){
+  void SolidWall.OnOverlap(GameObject &other){
     other.position = other.oldPosition;
   }
 
-  Goal.OnOverlap(GameObject &other){
+  void Goal.OnOverlap(GameObject &other){
     if(other.HasNamedItemInInventory(requiredItemNames.at(0)){
         std::cout << "goal achieved!\n";
     }

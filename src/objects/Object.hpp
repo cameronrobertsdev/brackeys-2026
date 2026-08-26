@@ -1,11 +1,11 @@
-#include <raylib.h>
+#include "raylib.h"
 #include <vector>
 #include <string>
 
+
 namespace CGame{
 
-  static const int OFF_SCREEN = -10000000;
-
+  const int OFF_SCREEN = -10000000;
   class GameObject{
     public:
       Vector2 position;
@@ -17,7 +17,7 @@ namespace CGame{
       int objectId;
       GameObject();
       GameObject(Texture2D objectSprite, std::string objectName);
-      GameObject(Vector2 pos, Texture2D objectSprite, std::string objectName, bool carriable, int id);
+      GameObject(Vector2 objectPosition, Texture2D objectSprite, std::string objectName, bool carriable, int id);
       std::vector<std::string> requiredItemNames;
       std::vector<GameObject> inventory;
       void Move(Vector2 direction);
@@ -28,13 +28,14 @@ namespace CGame{
       virtual bool HasNamedItemInInventory(std::string &itemName);
   };
 
-  class Player : GameObject{
+  class Player : public GameObject{
      //Additional Player stuff can go here. 
   
   };
 
-  class Item : GameObject{};
+  class Item : public GameObject{};
 
-  class SolidWall : GameObject{};
+  class SolidWall : public GameObject{};
 
-  class Goal : GameObject{};
+  class Goal : public GameObject{};
+}

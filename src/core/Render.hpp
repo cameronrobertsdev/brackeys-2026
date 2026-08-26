@@ -1,19 +1,22 @@
-#include <raylib.h>
+#ifndef RENDER_H_
+#define RENDER_H_
+#include "raylib.h"
 #include <vector>
-#include <string>
-#include "Level.hpp"
+//#include "Level.hpp"
 
-namespace  CGame{
 
-  const std::string gameTitle = "The Untrustables"; 
+namespace  CRender{
 
   const int screenWidth = 640;
   const int screenHeight = 360; 
   
   const int gridSize = 20;
 
-  public void RenderInitialize();
+  void RenderInitialize();
 
-  public void Render(CGame::Level &level);
+  //public void Render(CGame::Level &level);
+  void Render();
+
 
 }
+#endif

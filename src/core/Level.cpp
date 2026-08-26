@@ -2,7 +2,7 @@
 
 namespace CGame{
 
-  OpenLevel(std::string levelFolder){
+  Level OpenLevel(std::string levelFolder){
     //first populate the vector
 
     CGame::Level newLevel = CGame::Level();
@@ -22,5 +22,7 @@ namespace CGame{
     newLevel.playerObject = newLevel.levelObjects.front();
 
     newLevel.background = LoadTexture(std::format("{}/background.png", levelFolder); //some sort of reference would be better...    
+
+  return newLevel;
   }
 }

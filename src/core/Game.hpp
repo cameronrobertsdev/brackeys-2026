@@ -1,5 +1,5 @@
 #include <iostream>
-#include <raylib.h>
+#include "raylib.h"
 #include "Render.hpp"
 #include "Level.hpp"
 #include "Input.hpp"
@@ -8,12 +8,11 @@
 namespace CGame{
 
   class Game{
-    Public:
-      Game();
-      void LoadLevel();
+    public:
+      void LoadLevel(CGame::Level &level);
       void Start();
       void End();
-    Private:
       void GameLoop();
-  }
+      CGame::Level currentLevel;
+  };
 }

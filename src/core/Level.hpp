@@ -1,9 +1,11 @@
+#ifndef LEVEL_H_
+#define LEVEL_H_
 #include <vector>
 #include <string>
 #include <format>
 
 #include "csv.hpp"
-#include <raylib.h>
+#include "raylib.h"
 
 #include "../objects/Object.hpp"
 
@@ -16,6 +18,6 @@ namespace CGame{
       CGame::Player& playerObject;
     };
 
-  public Level OpenLevel(std::string levelFolder);
+  Level OpenLevel(std::string levelFolder);
 }
-
+#endif

@@ -2,26 +2,25 @@
 
 namespace CGame{
 
-  Game.Game(){
-    //called when a new game is created
-    //not sure what to put here yet
-  }
-  
-  Game.Start(){
+  void Game::Start(){
     //Game Begins
     CRender::RenderInitialize();
+    GameLoop();
   }
 
-  Game.LoadLevel(CGame::Level &level){
+  void Game::LoadLevel(CGame::Level &level){
     currentLevel = level;
   }
 
-  Game.GameLoop(){
+  void Game::GameLoop(){
     //main loop runs here
-    while(!WindowShouldClose){
-      CGame::GetInput(currentLevel);
+    while(!WindowShouldClose()){
+      //CGame::GetInput(currentLevel);
+      CGame::GetInput();
       CGame::CheckPlayerTouch(currentLevel);
       CGame::CheckPlayerOverlap(currentLevel);
-      CRender::Render(currentLevel);
+      //CRender::Render(currentLevel);
+      CRender::Render();
     }
+  }
 }
