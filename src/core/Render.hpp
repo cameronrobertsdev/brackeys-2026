@@ -1,7 +1,6 @@
-#ifndef RENDER_H_
-#define RENDER_H_
-#include "raylib.h"
+#pragma once
 #include <vector>
+#include "raylib.h"
 //#include "Level.hpp"
 
 
@@ -14,9 +13,8 @@ namespace  CRender{
 
   void RenderInitialize();
 
-  //public void Render(CGame::Level &level);
+  //public void Render(Level &level);
   void Render();
 
 
 }
-#endif

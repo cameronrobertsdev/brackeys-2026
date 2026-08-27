@@ -1,3 +1,4 @@
+#pragma once
 #include <iostream>
 #include "raylib.h"
 
@@ -5,8 +6,8 @@
 
 namespace CGame{
   
-  void CheckPlayerTouch(CGame::Level &level);
-  void CheckPlayerOverlap(CGame::Level &level);
+  void CheckPlayerTouch(Level &level);
+  void CheckPlayerOverlap(Level &level);
   
 
   //void CheckPlayerTouch();

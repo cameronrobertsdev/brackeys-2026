@@ -2,7 +2,7 @@
 
 namespace CGame{
 
- /* GetInput(CGame:: Level &level){
+ /* GetInput(Level &level){
     if(IsKeyDown(KEY_RIGHT) level.playerObject.Move(RIGHT);
     if(IsKeyDown(KEY_LEFT) level.playerObject.Move(LEFT);
     if(IsKeyDown(KEY_UP) level.playerObject.Move(UP);

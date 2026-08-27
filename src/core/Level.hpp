@@ -1,5 +1,4 @@
-#ifndef LEVEL_H_
-#define LEVEL_H_
+#pragma once
 #include <vector>
 #include <string>
 #include <format>
@@ -13,11 +12,11 @@ namespace CGame{
 
   class Level{
     public:
-      std::vector<CGame::GameObject> levelObjects;//always ensure the player is the first object in the vector
+      std::vector<GameObject> levelObjects;//always ensure the player is the first object in the vector
       Texture2D background;
-      CGame::Player& playerObject;
-    };
+      GameObject &playerObject;
+      Level(GameObject &player);
+  };
 
-  Level OpenLevel(std::string levelFolder);
+  //Level OpenLevel(std::string levelFolder);
 }
-#endif

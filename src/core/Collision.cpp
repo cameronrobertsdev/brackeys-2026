@@ -2,7 +2,7 @@
 
 namespace CGame{
 
-  void CheckPlayerTouch(CGame::Level &level){
+  void CheckPlayerTouch(Level &level){
     for(auto obj : level.levelObjects){
       //OnTouch is called for each object player is touching
       //Player is passed to obj's OnTouch function
@@ -12,7 +12,7 @@ namespace CGame{
     }
   }
 
-  void CheckPlayerOverlap(CGame::Level &level){
+  void CheckPlayerOverlap(Level &level){
     for(auto obj : level.levelObjects){
       if(level.playerObject.IsOverlapping(obj)) return;   
     }

@@ -1,3 +1,4 @@
+#pragma once
 #include <iostream>
 #include "raylib.h"
 #include "Render.hpp"
@@ -7,12 +8,12 @@
 
 namespace CGame{
 
+  class Game;
+
   class Game{
     public:
-      void LoadLevel(CGame::Level &level);
-      void Start();
-      void End();
+      Game(Level &level);
       void GameLoop();
-      CGame::Level currentLevel;
+      Level &currentLevel;
   };
 }
