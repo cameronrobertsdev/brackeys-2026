@@ -2,6 +2,7 @@ add_executable(index)
 
 
 if(run_object_test)
+  message("run_object_test true")
 	target_sources(index
 		PRIVATE
 			objects/Object.hpp
@@ -10,6 +11,7 @@ if(run_object_test)
 	)
 
 else()
+message("run_obeject_test not true")
 target_sources(index
   PRIVATE
     objects/Object.hpp

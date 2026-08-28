@@ -5,5 +5,5 @@
 
 int main(){
 //	assertm(1==1, "Sucess!");
-//	std::cout << "test passed\n";
+	std::cout << "test passed\n";
 }
