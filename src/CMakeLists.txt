@@ -1,5 +1,15 @@
 add_executable(index)
 
+
+if(run_object_test)
+	target_sources(index
+		PRIVATE
+			objects/Object.hpp
+			objects/Object.cpp
+			objects/ObjectTest.cpp
+	)
+
+else()
 target_sources(index
   PRIVATE
     objects/Object.hpp
@@ -17,3 +27,4 @@ target_sources(index
     App.cpp
 
 )
+endif()
