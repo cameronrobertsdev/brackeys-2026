@@ -1,52 +1,58 @@
 #pragma once
-//#include <vector>
-//#include <string>
-//#include <iostream>
-//#include "raylib.h"
+#include <vector>
+#include <string>
+#include <iostream>
+#include "raylib.h"
 
 
 namespace CGame {
 
-  //const int OFF_SCREEN = -10000000;
+  const int OFF_SCREEN = -10000000;
 
-  //class GameObject{
-    //public:
-      //Vector2 position;
-      //Vector2 oldPosition;
 
-      //Texture2D sprite;
+  class GameObject{
+    public:
+      Vector2 position;
+      Vector2 oldPosition;
 
-      //bool isCarriable;
-      //bool isBlocking;
+      Texture2D sprite;
 
-      //std::string name;
-      //int objectId; //change this to id
+      bool isCarriable;
+      bool isBlocking;
 
-      //GameObject();
-      //GameObject(Texture2D objectSprite, std::string objectName);
-      //GameObject(Vector2 objectPosition, Texture2D objectSprite, std::string objectName, bool carriable, int id);
+      std::string name;
+      int id; //change this to id
 
-      //std::vector<std::string> requiredItemNames;
-      //std::vector<GameObject> inventory;
+      GameObject();
 
-      //void Move(Vector2 direction);
+      GameObject(Texture2D objectSprite, std::string objectName);
 
-      //bool IsOverlapping(GameObject &other);
-      //bool IsTouching(GameObject &other);
+      GameObject(Vector2 objectPosition,const char *spritePath, std::string objectName, bool carriable, int objectId);
 
-      //virtual void OnOverlap(GameObject &other); //called when overlapped by another object
-      //virtual void OnTouch(GameObject &other); // called when touched by another object
+      std::vector<std::string> requiredItemNames;
+      std::vector<GameObject> inventory;
+
+      void Move(Vector2 direction);
+
+      bool IsOverlapping(GameObject &other);
+      bool IsTouching(GameObject &other);
+
+      virtual void OnOverlap(GameObject &other); //called when overlapped by another object
+      virtual void OnTouch(GameObject &other); // called when touched by another object
        
-      //virtual bool HasNamedItemInInventory(std::string &itemName);
+      virtual bool HasNamedItemInInventory(std::string itemName);
 
       ////GameObject operator=(auto other);
       ////GameObject& operator=(auto& other);
 
-  //};
+  };
 
-  //class Item : public GameObject{
-    //void OnOverlap(GameObject &other);
-  //};
+  class Item : public GameObject{
+    public:
+      void OnOverlap(GameObject &other);
+      using GameObject::GameObject;
+
+  };
 
   //class SolidWall : public GameObject{
     //void OnOverlap(GameObject &other);
